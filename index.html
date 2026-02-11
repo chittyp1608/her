@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Simran ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #ffe6ea;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.page {
+    display: none;
+    text-align: center;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    width: 90%;
+    max-width: 380px;
+    z-index: 2;
+}
+
+.page.active {
+    display: block;
+}
+
+button {
+    font-size: 16px;
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.main {
+    background: #ff4d6d;
+    color: white;
+}
+
+.alt {
+    background: #ccc;
+}
+
+#no {
+    position: absolute;
+}
+
+/* ❤️ HEARTS */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 22px;
+    animation: floatUp 4s linear forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) scale(1.8);
+        opacity: 0;
+    }
+}
+
+/* ⏳ COUNTDOWN */
+.countdown {
+    font-size: 18px;
+    margin-top: 15px;
+    color: #ff4d6d;
+    font-weight: bold;
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+    h1 { font-size: 22px; }
+    h2 { font-size: 20px; }
+    p  { font-size: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+    <h2>Hey Simran 👀❤️</h2>
+    <p>I made something special just for you…</p>
+    <button class="main" onclick="go(2)">Tell me 😊</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+    <h2>Before anything else 😌</h2>
+    <p>I hope you’re smiling already…</p>
+    <button class="main" onclick="go(3)">Okay 🙈</button>
+</div>
+
+<!-- PAGE 3 (COUNTDOWN) -->
+<div class="page" id="p3">
+    <h2>Valentine’s Day is coming ❤️</h2>
+    <p>And I was wondering…</p>
+    <div class="countdown" id="countdown"></div>
+    <button class="main" onclick="go(4)">I’m curious 😳</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+    <h2>Simran 😌</h2>
+    <p>You genuinely make days better.</p>
+    <p>So I didn’t want to ask this normally…</p>
+    <button class="main" onclick="go(5)">Ask already 😏</button>
+</div>
+
+<!-- PAGE 5 (QUESTION) -->
+<div class="page" id="p5">
+    <h2>Simran ❤️</h2>
+    <p><b>Will you be my Valentine for this 14th Feb?</b></p>
+    <button class="main" onclick="yes()">Yes 😍</button>
+    <button id="no" class="alt">No 🙄</button>
+</div>
+
+<!-- PAGE 6 (CELEBRATION) -->
+<div class="page" id="p6">
+    <h1>YAYYYY 🥰❤️</h1>
+    <p>You just made my Valentine’s Day perfect 💘</p>
+    <p>This date is officially ours now 😌</p>
+</div>
+
+<script>
+/* PAGE SWITCH */
+function go(n) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('p' + n).classList.add('active');
+}
+
+/* RUNNING NO */
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", dodge);
+noBtn.addEventListener("touchstart", dodge);
+
+function dodge() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 80);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+/* EXIT PROTECTION */
+let answered = false;
+window.addEventListener("beforeunload", function (e) {
+    if (!answered) {
+        e.preventDefault();
+        e.returnValue = "";
+    }
+});
+
+/* YES + HEARTS */
+function yes() {
+    answered = true;
+    go(6);
+    startHearts();
+}
+
+function startHearts() {
+    const hearts = ["❤️","💖","💕","💘","💗","💓","💞"];
+    for (let i = 0; i < 90; i++) {
+        setTimeout(() => {
+            const h = document.createElement("div");
+            h.className = "heart";
+            h.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+            h.style.left = Math.random() * 100 + "vw";
+            h.style.fontSize = (18 + Math.random() * 22) + "px";
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 4000);
+        }, i * 80);
+    }
+}
+
+/* ⏳ COUNTDOWN */
+function updateCountdown() {
+    const now = new Date();
+    let year = now.getFullYear();
+    let valentines = new Date(year, 1, 14);
+    if (now > valentines) valentines = new Date(year + 1, 1, 14);
+
+    const diff = valentines - now;
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const m = Math.floor((diff / (1000 * 60)) % 60);
+
+    document.getElementById("countdown").innerText =
+        `${d} days ${h} hrs ${m} mins left ❤️`;
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+</script>
+
+</body>
+</html>
